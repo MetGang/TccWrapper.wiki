@@ -1,5 +1,3 @@
-# Wrapper creation
-
 TccWrapper provides variety ways to be instantiated. Instead of traditional constructors you are presented with Rust-like object creation where static methods are called to return an object.
 
 ### Empty wrapper
