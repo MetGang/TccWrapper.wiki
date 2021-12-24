@@ -2,35 +2,35 @@ TccWrapper provides variety ways to be instantiated. Instead of traditional cons
 
 ### Empty wrapper
 
-You can create empty (invalid) wrapper to postpone context creation.
+You can create empty (invalid) wrapper to postpone state creation.
 
 ```cpp
 auto wrapper = tw::TccWrapper::New();
 ```
 
-Then you need to call `CreateContext` to be able to operate on it.
+Then you need to call `CreateState` to be able to operate on it.
 
 ```cpp
-if (!wrapper.CreateContext())
+if (!wrapper.CreateState())
 {
     std::cout << "Couldn't create tcc state" << '\n';
 }
 ```
 
-### With context
+### With state
 
-Context can be created within wrapper creation. Throws on failure.
+State can be created within wrapper creation. Throws on failure.
 
 ```cpp
-auto wrapper = tw::TccWrapper::WithContext();
+auto wrapper = tw::TccWrapper::WithState();
 ```
 
-### As `std::optional` with context
+### As `std::optional` with state
 
-Context can be created within wrapper creation. Returns empty optional on failure.
+State can be created within wrapper creation. Returns empty optional on failure.
 
 ```cpp
-auto wrapper = tw::TccWrapper::WithOptContext();
+auto wrapper = tw::TccWrapper::OptWithState();
 
 if (!wrapper)
 {
