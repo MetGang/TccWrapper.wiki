@@ -12,5 +12,5 @@ auto size = wrapper.GetCodeSize();
 
 auto buffer = std::make_unique<std::byte[]>(size);
 
-wrapper.Compile(buffer);
+wrapper.Compile(buffer.get());
 ```
