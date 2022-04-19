@@ -1,15 +1,16 @@
-## With automatic storage
+## With auto managed memory
 
+Simply invoke `TccWrapper::Compile` to let tcc take care of all the work.
 ```cpp
 wrapper.Compile();
 ```
 
-## With user defined storage
+## With user managed buffer
 
 ```cpp
-auto size = wrapper.GetRequiredBufferSize();
+auto size = wrapper.GetCodeSize();
 
 auto buffer = std::make_unique<std::byte[]>(size);
 
-wrapper.CompileToBuffer(buffer);
+wrapper.Compile(buffer);
 ```
